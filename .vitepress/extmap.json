@@ -142,5 +142,6 @@
  "https://upload.wikimedia.org/wikipedia/commons/4/4e/Random_forest_explain.png": "/figs/ext/upload.wikimedia.org-e7ce12-Random_forest_explain.png",
  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ensemble_Boosting.svg/1280px-Ensemble_Boosting.svg.png": "/figs/ext/upload.wikimedia.org-0b1be9-1280px-Ensemble_Boosting.svg.png",
  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Ensemble_Bagging.svg/1280px-Ensemble_Bagging.svg.png": "/figs/ext/upload.wikimedia.org-9f3646-1280px-Ensemble_Bagging.svg.png",
- "https://lightgbm.readthedocs.io/en/latest/_images/level-wise.png": "/figs/ext/lightgbm.readthedocs.io-371919-level-wise.png"
+ "https://lightgbm.readthedocs.io/en/latest/_images/level-wise.png": "/figs/ext/lightgbm.readthedocs.io-371919-level-wise.png",
+ "https://sebastianraschka.com/images/LLMs-from-scratch-images/ch02_compressed/19.webp": "/figs/ext/sebastianraschka.com-a58662-19.webp"
 }
