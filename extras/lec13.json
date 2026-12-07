@@ -48,7 +48,17 @@
    }
   ]
  },
- "Класифікація без жодного навчального прикладу": {
+ "Одне слово має кілька значень": {
+  "materials": [
+   {
+    "title": "Peters M. та ін. Deep contextualized word representations (ELMo)",
+    "url": "https://arxiv.org/pdf/1802.05365",
+    "kind": "PDF",
+    "note": "Стаття, у якій показано виграш від того, що вектор слова залежить від речення."
+   }
+  ]
+ },
+ "CLIP: текст і зображення в спільному просторі": {
   "materials": [
    {
     "title": "Radford A. та ін. Learning Transferable Visual Models From Natural Language Supervision (CLIP)",
@@ -64,24 +74,13 @@
    }
   ]
  },
- "Обмеження навчання подань": {
+ "Межі методу": {
   "materials": [
    {
     "title": "Bender E. та ін. On the Dangers of Stochastic Parrots",
     "url": "https://dl.acm.org/doi/pdf/10.1145/3442188.3445922",
     "kind": "PDF",
     "note": "Що саме подання переймають із корпусу разом зі статистикою мови."
-   }
-  ]
- },
- "Одне слово має кілька значень": {
-  "md": "\n| Речення | Що означає «bank» | Вектор GloVe |\n|---|---|---|\n| *He sat on the river **bank**.* | берег річки | той самий |\n| *She works at a **bank**.* | фінансова установа | той самий |\n| *The plane will **bank** left.* | крен літака | той самий |\n\nОдин вектор мусить обслуговувати всі три значення, тому опиняється десь між\nними — і не описує жодного. Саме цю ваду знімають контекстні подання, до яких\nпереходимо далі.\n",
-  "materials": [
-   {
-    "title": "Peters M. та ін. Deep contextualized word representations (ELMo)",
-    "url": "https://arxiv.org/pdf/1802.05365",
-    "kind": "PDF",
-    "note": "Стаття, у якій показано виграш від того, що вектор слова залежить від речення."
    }
   ]
  }
