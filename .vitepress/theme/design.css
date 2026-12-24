@@ -280,4 +280,5 @@ html.uk-pres .nd .vp-doc h1 { font-size: 2.8rem; }
 .uk-pres-btn:hover { filter: brightness(1.08); } .uk-pres-btn:focus-visible { outline: 3px solid var(--tct); outline-offset: 3px; }
 .uk-pres-btn.float { position: fixed; right: 20px; bottom: 20px; z-index: 30; }
 @media (max-width: 640px) { .uk-pres-btn.float { right: 14px; bottom: 14px; padding: 0 16px; } }
+@media (min-width: 1280px) { .uk-pres-btn.float { display: none; } }      /* тут праворуч зміст сторінки: лишається верхня кнопка й клавіша P */
 @media print { .uk-pres-btn { display: none !important; } }

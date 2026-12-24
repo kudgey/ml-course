@@ -132,8 +132,13 @@ html.dk-on { overflow: hidden; font-size: 17px; }
   .dk.idle:not(.over) .dk-nav { opacity: 1; pointer-events: auto; }
   .dk-turn { display: block; position: absolute; left: 24px; right: 24px; top: calc(50% + 360px * var(--sc) + 22px); margin: 0; font-size: 15px; line-height: 1.45; text-align: center; color: var(--d-ink2); }
 }
+/* телефон боком: стрілки й «Огляд» стоять на полі ліворуч від екрана, решта кнопок — в огляді */
+@media (max-height: 500px) and (min-aspect-ratio: 2/1) {
+  .dk:not(.over) .dk-nav { flex-direction: column; left: 6px; bottom: 12px; } .dk:not(.over) .dk-nav button { width: 58px; min-width: 0; padding: 0; font-size: 12.5px; } .dk:not(.over) .dk-nav button:nth-child(-n+2) { font-size: 20px; } .dk:not(.over) .dk-nav button:nth-child(n+4) { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .dk-slide { animation: none; } .dk * { transition: none !important; } }
 @media print {
+  .dk .dk-cell:has(.dk-later) { display: none !important; }      /* віджет, якого не відкривали, на папері порожній */
   @page deck { size: 1280px 720px; margin: 0; }      /* іменована: друк сторінок лекцій лишається як був */
   html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black, .dk-turn { display: none !important; }
   .dk-cell { page: deck; position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; overflow: hidden; } .dk-slide { transform: none; left: 0; top: 0; margin: 0; animation: none; }
