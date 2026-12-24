@@ -5,6 +5,7 @@
  *
  *   node check_lec09_widgets.mjs http://localhost:8235
  */
+import { CHROME } from './browser.mjs'
 import puppeteer from 'puppeteer-core'
 import { readFileSync } from 'node:fs'
 
@@ -13,7 +14,7 @@ const g = JSON.parse(readFileSync('.vitepress/data/lec09_tsne.json', 'utf8'))
 const dir = JSON.parse(readFileSync('.vitepress/data/lec09_direction.json', 'utf8'))
 const uk = (v, nd) => v.toFixed(nd).replace('.', ',')
 
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' })
 const p = await b.newPage()
 const errs = []
 p.on('pageerror', e => errs.push(e.message))

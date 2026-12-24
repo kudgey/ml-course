@@ -16,6 +16,7 @@
  * проходить. Саме так перша версія цього гейта дала 0 px там, де насправді
  * було 247.
  */
+import { CHROME } from './browser.mjs'
 import puppeteer from 'puppeteer-core'
 import { readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -33,7 +34,7 @@ const pages = []
 })(DIST)
 pages.sort()
 
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' })
 const p = await b.newPage()
 await p.setViewport({ width: W, height: 800, deviceScaleFactor: 1 })
 let bad = 0

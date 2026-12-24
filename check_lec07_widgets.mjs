@@ -5,6 +5,7 @@
  *
  *   node check_lec07_widgets.mjs http://localhost:8235
  */
+import { CHROME } from './browser.mjs'
 import puppeteer from 'puppeteer-core'
 import { readFileSync } from 'node:fs'
 
@@ -13,7 +14,7 @@ const J = f => JSON.parse(readFileSync(`.vitepress/data/${f}`, 'utf8'))
 const ker = J('lec07_svm.json'), sl = J('lec07_slack.json')
 const uk = (v, nd = 3) => (Math.abs(v) < 0.5 * 10 ** -nd ? 0 : v).toFixed(nd).replace('.', ',').replace('-', '−')
 
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' })
 const p = await b.newPage()
 const errs = []
 p.on('pageerror', e => errs.push(e.message))

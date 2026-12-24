@@ -12,6 +12,7 @@
  *   · на сторінці немає жодної помилки JavaScript (pageerror).
  * Код виходу 1, якщо хоч щось не так. Ширину телефона перевіряє check_mobile.mjs.
  */
+import { CHROME } from './browser.mjs'
 import puppeteer from 'puppeteer-core'
 import { readdirSync } from 'node:fs'
 
@@ -19,7 +20,7 @@ const BASE = process.argv[2] ?? 'http://localhost:8235'
 const pages = readdirSync('.vitepress/dist/lectures')
   .filter(f => /^\d\d\.html$/.test(f)).sort().map(f => '/lectures/' + f)
 
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' })
 const problems = []
 const tot = { blocks: 0, outputs: 0, fragments: 0 }
 for (const path of pages) {

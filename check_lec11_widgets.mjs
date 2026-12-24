@@ -7,10 +7,11 @@
  *
  *   node check_lec11_widgets.mjs http://localhost:8235
  */
+import { CHROME } from './browser.mjs'
 import puppeteer from 'puppeteer-core'
 
 const BASE = process.argv[2] ?? 'http://localhost:8235'
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' })
 const p = await b.newPage()
 const errs = []
 p.on('pageerror', e => errs.push(e.message))

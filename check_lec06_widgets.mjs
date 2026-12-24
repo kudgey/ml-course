@@ -4,6 +4,7 @@
  *
  *   node check_lec06_widgets.mjs http://localhost:8235
  */
+import { CHROME } from './browser.mjs'
 import puppeteer from 'puppeteer-core'
 import { readFileSync } from 'node:fs'
 
@@ -12,7 +13,7 @@ const J = f => JSON.parse(readFileSync(`.vitepress/data/${f}`, 'utf8'))
 const forest = J('lec06_forest.json'), boost = J('lec06_boost.json')
 const uk = (v, nd = 3) => v.toFixed(nd).replace('.', ',').replace('-', '−')
 
-const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' })
+const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' })
 const p = await b.newPage()
 const errs = []
 p.on('pageerror', e => errs.push(e.message))
