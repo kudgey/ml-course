@@ -2,10 +2,13 @@
 /* Один екран презентації. Сторінки будує tools/build_slides.py з v2/slides/NN.md.
    Екран відкривається одразу цілим: одне натискання — один екран. */
 import { computed, inject, nextTick, ref, watch } from 'vue'
+import { useData } from 'vitepress'
+import { icon } from '../../look'
 import { deckKey } from './state'
 
 const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; lazy?: boolean; side?: boolean; dense?: boolean }>()
 const deck = inject(deckKey)!
+const { frontmatter } = useData()
 const active = computed(() => deck.cur === props.n)
 const live = computed(() => !props.lazy || deck.seen[props.n])
 
@@ -21,9 +24,9 @@ watch(active, async on => {
   let best = { z: 0, w: 900, split: false }
   for (const split of one ? [false, true] : [false]) {
     el.classList.toggle('split', split)
-    for (const w of [560, 640, 720, 800, 900, 1000, 1100, 1190]) {
+    for (const w of [560, 640, 720, 800, 900, 1000, 1100, 1168]) {
       el.style.width = `${w}px`
-      const z = Math.min(1192 / w, (body.value!.clientHeight - 10) / el.offsetHeight, 1.6)
+      const z = Math.min(1168 / w, (body.value!.clientHeight - 10) / el.offsetHeight, 1.6)
       if (z > best.z + 0.01) best = { z, w, split }
     }
   }
@@ -36,9 +39,10 @@ watch(active, async on => {
 
 <template>
   <section :id="`s${n}`" class="dk-cell" :class="{ cur: active }" :aria-hidden="!active && !deck.all" :aria-label="t">
-    <div class="dk-slide" :class="[`k-${kind}`, { side, dense }]">
-      <header v-if="kind !== 'title'"><p>{{ part }}</p><h2>{{ t }}</h2></header>
+    <div class="dk-slide" :class="[`k-${kind}`, { side, dense, long: t.length > 54 }]">
+      <header v-if="kind !== 'title'"><p><span v-html="icon(frontmatter.lecture)" />{{ part || `Лекція ${+frontmatter.lecture}` }}</p><h2>{{ t }}</h2></header>
       <div ref="body" class="dk-body vp-doc">
+        <span v-if="kind === 'title'" v-html="icon(frontmatter.lecture)" />
         <slot v-if="live" />
         <p v-else class="dk-later">Інтерактивна схема</p>
       </div>
