@@ -259,3 +259,15 @@ html.uk-pres .nd .vp-doc h1 { font-size: 2.8rem; }
 .nd .vp-doc .lab td.is-neg, .nd .vp-doc .lab .dl__c-err { color: var(--d-red); }
 .nd .vp-doc .lab td.sm__par, .nd .vp-doc .lab .dl__c-var { color: var(--d-blue); }
 .nd .lab .lab__stats:not(:last-child) { margin-bottom: 1rem; }      /* плитки не злипаються з таблицею чи графіком під ними */
+/* Дрібниці всередині віджетів */
+.nd .lab { --vp-c-bg-soft: var(--uk-fill); }      /* закрита клітинка таблиці відрізняється від решти */
+.nd .lab :is(.df__img, .cv__img) { margin-inline: auto; }      /* картинка рівно під своїм підписом */
+.nd .lab .cv__hint { margin-inline: auto; }
+.nd .lab .bp__node.is-on { fill: color-mix(in srgb, var(--uk-accent) 16%, var(--uk-card)); }      /* ребра не просвічують крізь обраний нейрон */
+.nd .lab .pe__grid { margin-bottom: 1rem; }
+.nd .vp-doc .lab .lab__controls + table { margin-top: .7rem; }
+.nd .vp-doc .lab table:has(+ :is(.lab__pills, .lab__controls, .lab__stats)) { margin-bottom: 1rem; }
+.nd .lab text:is(.sl__lbl, .ol__lbl, .tl__lbl) { paint-order: stroke; stroke: var(--uk-card); stroke-width: 4px; stroke-linejoin: round; }      /* лінії межі не перекреслюють легенду */
+@media print { .nd .uk-home h1 { background: none; color: var(--uk-ink); -webkit-text-fill-color: currentColor; } }
+.nd .vp-doc .lab :is(.at__tab, .sm__grid) tbody tr:last-child td { border-bottom: 1px solid var(--uk-line); }      /* сітка чисел замкнена знизу */
+.nd .vp-doc .lab tr:nth-child(n) { background-color: transparent; }      /* без смуг: рядки розділяють лінії */
