@@ -1,7 +1,6 @@
 <script setup lang="ts">
 /** Головна: карта курсу за блоками. */
 import { withBase } from 'vitepress'
-import { icon } from '../../look'
 
 const BLOCKS = [
   {
@@ -75,8 +74,7 @@ const BLOCKS = [
     <h3>{{ b.name }}</h3>
     <p class="uk-block__lead">{{ b.lead }}</p>
     <div class="uk-cards">
-      <a v-for="l in b.items" :key="l.id" class="uk-lec" :href="withBase(`/lectures/${l.id}`)">
-        <span class="uk-lec__ic" v-html="icon(l.id, 'lg')" />
+      <a v-for="l in b.items" :key="l.id" class="uk-lec" :class="`t-${l.id}`" :href="withBase(`/lectures/${l.id}`)">
         <span class="uk-lec__n">{{ l.id }}</span>
         <span class="uk-lec__t">{{ l.t }}</span>
       </a>
@@ -144,9 +142,9 @@ const BLOCKS = [
 .uk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; }
 .uk-lec {
   display: grid;
-  grid-template: "ic n" auto "t t" 1fr / 1fr auto;
+  grid-template: "n" auto "t" 1fr / 1fr;
   gap: 1.5rem .5rem;
-  min-height: 172px;
+  min-height: 132px;
   padding: 20px;
   border-radius: 24px;
   background: var(--uk-card);
@@ -157,8 +155,7 @@ const BLOCKS = [
 }
 .uk-lec:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .14); }
 .uk-lec:focus-visible { outline: 3px solid var(--tc); outline-offset: 3px; }
-.uk-lec__ic { grid-area: ic; line-height: 0; }
-.uk-lec__n { grid-area: n; font-size: .85rem; font-weight: 560; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+.uk-lec__n { grid-area: n; font-size: 1.02rem; font-weight: 680; color: var(--tct); font-variant-numeric: tabular-nums; }
 .uk-lec__t { grid-area: t; align-self: end; font-size: 1.02rem; line-height: 1.26; font-weight: 640; letter-spacing: -.012em; overflow-wrap: break-word; }
 
 .uk-facts { display: flex; gap: 16px; margin: 3.2rem 0 0; }
@@ -175,7 +172,7 @@ const BLOCKS = [
 @media (max-width: 640px) {
   .uk-block { margin-top: 2.4rem; }
   .uk-cards { grid-template-columns: 1fr; gap: 10px; }
-  .uk-lec { grid-template: "ic t n" auto / auto 1fr auto; align-items: center; gap: 14px; min-height: 0; padding: 14px 16px; border-radius: 20px; }
+  .uk-lec { grid-template: "n t" auto / auto 1fr; align-items: center; gap: 14px; min-height: 0; padding: 14px 16px; border-radius: 20px; }
   .uk-lec__t { align-self: center; }
   .uk-fact { flex: 1; justify-content: center; padding: 14px 12px; }
   .uk-sources { padding: 20px 18px; }

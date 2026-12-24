@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { icon, lookKey } from './look'
+import { lookKey } from './look'
 
 // Лекції, для яких є презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
 const slidesDir = fileURLToPath(new URL('../slides', import.meta.url))
@@ -23,9 +23,6 @@ const deckKeepsLayout = {
     })
   },
 }
-
-// Пункт меню зі значком лекції (look.ts)
-const withIcon = (k: string, t: string) => `${icon(k)}<span class="tx">${t}</span>`
 
 export default defineConfig({
   vite: { css: { postcss: { plugins: [deckKeepsLayout] } } },
@@ -64,51 +61,51 @@ export default defineConfig({
     ],
     sidebar: [
       { text: 'Курс', items: [
-        { text: withIcon('home', 'Огляд і структура'), link: '/' },
-        { text: withIcon('labs', 'Лабораторні роботи'), link: '/labs' }
+        { text: 'Огляд і структура', link: '/' },
+        { text: 'Лабораторні роботи', link: '/labs' }
       ]},
     {
       text: "Блок A · Основи та лінійні моделі",
       collapsed: false,
       items: [
-        { text: withIcon('01', '01 · Вступ до машинного навчання'), link: "/lectures/01" },
-        { text: withIcon('02', '02 · Лінійна регресія та оптимізація'), link: "/lectures/02" },
-        { text: withIcon('03', '03 · Узагальнення, перенавчання та регуляризація'), link: "/lectures/03" },
-        { text: withIcon('04', '04 · Імовірнісний погляд: максимальна правдоподібність'), link: "/lectures/04" }
+        { text: '01 · Вступ до машинного навчання', link: "/lectures/01" },
+        { text: '02 · Лінійна регресія та оптимізація', link: "/lectures/02" },
+        { text: '03 · Узагальнення, перенавчання та регуляризація', link: "/lectures/03" },
+        { text: '04 · Імовірнісний погляд: максимальна правдоподібність', link: "/lectures/04" }
       ]
     },
     {
       text: "Блок B · Класифікація та ядрові методи",
       collapsed: false,
       items: [
-        { text: withIcon('05', '05 · Класифікація та логістична регресія'), link: "/lectures/05" },
-        { text: withIcon('06', '06 · Найближчі сусіди, дерева рішень та ансамблі'), link: "/lectures/06" },
-        { text: withIcon('07', '07 · Опорно-векторні машини та ядрові методи'), link: "/lectures/07" }
+        { text: '05 · Класифікація та логістична регресія', link: "/lectures/05" },
+        { text: '06 · Найближчі сусіди, дерева рішень та ансамблі', link: "/lectures/06" },
+        { text: '07 · Опорно-векторні машини та ядрові методи', link: "/lectures/07" }
       ]
     },
     {
       text: "Блок C · Навчання без учителя",
       collapsed: false,
       items: [
-        { text: withIcon('08', '08 · Навчання без учителя: кластеризація'), link: "/lectures/08" },
-        { text: withIcon('09', '09 · Зниження розмірності та матричні розклади'), link: "/lectures/09" }
+        { text: '08 · Навчання без учителя: кластеризація', link: "/lectures/08" },
+        { text: '09 · Зниження розмірності та матричні розклади', link: "/lectures/09" }
       ]
     },
     {
       text: "Блок D · Нейронні мережі",
       collapsed: false,
       items: [
-        { text: withIcon('10', '10 · Нейронні мережі та зворотне поширення'), link: "/lectures/10" },
-        { text: withIcon('11', '11 · Згорткові мережі та навчання глибоких моделей'), link: "/lectures/11" },
-        { text: withIcon('12', '12 · Механізм уваги та трансформери'), link: "/lectures/12" }
+        { text: '10 · Нейронні мережі та зворотне поширення', link: "/lectures/10" },
+        { text: '11 · Згорткові мережі та навчання глибоких моделей', link: "/lectures/11" },
+        { text: '12 · Механізм уваги та трансформери', link: "/lectures/12" }
       ]
     },
     {
       text: "Блок E · Подання та генеративні моделі",
       collapsed: false,
       items: [
-        { text: withIcon('13', '13 · Сучасне навчання подань'), link: "/lectures/13" },
-        { text: withIcon('14', '14 · Генеративні та відповідальні моделі'), link: "/lectures/14" }
+        { text: '13 · Сучасне навчання подань', link: "/lectures/13" },
+        { text: '14 · Генеративні та відповідальні моделі', link: "/lectures/14" }
       ]
     },
     ],

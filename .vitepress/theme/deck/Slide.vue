@@ -3,7 +3,7 @@
    Екран відкривається одразу цілим: одне натискання — один екран. */
 import { computed, inject, nextTick, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { icon } from '../../look'
+import { fit, readable } from './fit'
 import { deckKey } from './state'
 
 const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; lazy?: boolean; side?: boolean; dense?: boolean }>()
@@ -12,37 +12,33 @@ const { frontmatter } = useData()
 const active = computed(() => deck.cur === props.n)
 const live = computed(() => !props.lazy || deck.seen[props.n])
 
-/* Віджет — той самий, що в лекції. Підбираємо ширину й масштаб, за яких він найбільший і ввесь на екрані. */
+/* Віджет — той самий, що в лекції; розкладку добирає fit.ts */
 const body = ref<HTMLElement>()
+const scale = () => body.value!.getBoundingClientRect().width / body.value!.offsetWidth || 1
+const zoomed = () => body.value?.querySelector<HTMLElement>('.dk-zoom')
 watch(active, async on => {
   if (!on || props.kind !== 'widget') return
   await nextTick()
-  const el = body.value?.querySelector<HTMLElement>('.dk-zoom')
+  const el = zoomed()
   if (!el || el.dataset.fit) return
-  // дві розкладки: як у лекції або рисунок ліворуч, а керування праворуч (якщо рисунок у віджеті один)
-  const lab = el.querySelector('.lab'), one = lab?.querySelectorAll(':scope > svg, :scope > canvas, :scope > [class*="__plots"]').length === 1
-  let best = { z: 0, w: 900, split: false }
-  for (const split of one ? [false, true] : [false]) {
-    el.classList.toggle('split', split)
-    for (const w of [560, 640, 720, 800, 900, 1000, 1100, 1168]) {
-      el.style.width = `${w}px`
-      const z = Math.min(1168 / w, (body.value!.clientHeight - 10) / el.offsetHeight, 1.6)
-      if (z > best.z + 0.01) best = { z, w, split }
-    }
-  }
-  el.classList.toggle('split', best.split)
-  el.style.width = `${best.w}px`
-  el.style.zoom = String(best.z)
-  el.dataset.fit = best.z.toFixed(2)
+  const said = ([...body.value!.children] as HTMLElement[]).filter(e => e !== el).reduce((h, e) => h + e.offsetHeight + 16, 0)
+  fit(el, body.value!.clientHeight - 10 - said, scale())
 }, { immediate: true, flush: 'post' })
+/* підписи, що з’явилися після натискання, теж мають бути читними */
+async function touched() {
+  if (props.kind !== 'widget') return
+  await nextTick()
+  const el = zoomed()
+  if (el?.dataset.fit) readable(el, +el.dataset.fit, scale())
+}
 </script>
 
 <template>
   <section :id="`s${n}`" class="dk-cell" :class="{ cur: active }" :aria-hidden="!active && !deck.all" :aria-label="t">
     <div class="dk-slide" :class="[`k-${kind}`, { side, dense, long: t.length > 54 }]">
-      <header v-if="kind !== 'title'"><p><span v-html="icon(frontmatter.lecture)" />{{ part || `Лекція ${+frontmatter.lecture}` }}</p><h2>{{ t }}</h2></header>
-      <div ref="body" class="dk-body vp-doc">
-        <span v-if="kind === 'title'" v-html="icon(frontmatter.lecture)" />
+      <header v-if="kind !== 'title'"><p>{{ part || `Лекція ${+frontmatter.lecture}` }}</p><h2>{{ t }}</h2></header>
+      <div ref="body" class="dk-body vp-doc" @click="touched" @input="touched">
+        <p v-if="kind === 'title'" class="dk-num">Лекція {{ +frontmatter.lecture }}</p>
         <slot v-if="live" />
         <p v-else class="dk-later">Інтерактивна схема</p>
       </div>

@@ -35,7 +35,6 @@ onBeforeUnmount(() => { removeEventListener('keydown', key); removeEventListener
 
 <template>
   <a v-if="has && (!float || low)" :href="url" class="uk-pres-btn" :class="{ float }" :title="float ? 'Презентація' : undefined" @click="open">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8M10 7.5v5l4-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
     <span class="t">Презентація<template v-if="!float"> на весь екран</template></span>
   </a>
 </template>

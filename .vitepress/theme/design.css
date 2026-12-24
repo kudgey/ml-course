@@ -1,5 +1,5 @@
 /* Вигляд сайту (24.12.2026) — за зразком конспекту Modern AI: нейтральне тло, білі картки з м’якою тінню
-   замість рамок, «скло» лише у верхній смузі й меню, значок і пара кольорів у кожної лекції.
+   замість рамок, «скло» лише у верхній смузі й меню, пара кольорів у кожної лекції, без значків.
    Файл іде після style.css і look.css. Клас .nd має кожна сторінка (config.mts, transformPageData).
    Розміри тексту — в rem: режим презентації (html.uk-pres) збільшує саме кореневий розмір. */
 
@@ -45,15 +45,6 @@
 .dark .nd .lab { --uk-accent: #97a2ee; --uk-accent-soft: #23253a; }
 .lab svg text { font-family: var(--nd-plex); }      /* підписи графіків підігнано під ширину IBM Plex Sans */
 
-/* ===== значок ===== */
-.ic { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; color: #fff;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--tc) 82%, #fff), var(--tc) 45%, var(--tc2));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 3px color-mix(in srgb, var(--tc) 40%, transparent); }
-.ic svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ic svg .f { fill: currentColor; stroke: none; }
-.ic.lg { width: 46px; height: 46px; border-radius: 13px; }
-.ic.xl { width: 84px; height: 84px; border-radius: 24px; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .4), 0 14px 34px color-mix(in srgb, var(--tc) 38%, transparent); }
-.ic.xl svg { stroke-width: 1.6; }
 .nd-head { margin-bottom: 24px; }
 
 /* ===== кольорова пляма вгорі ===== */
@@ -233,7 +224,6 @@ html.uk-pres .nd .vp-doc h1 { font-size: 2.8rem; }
   .nd .VPNavBar .wrapper { padding: 0 10px 0 12px; } .nd .VPNavBar .content-body { gap: 8px; }
   .nd .VPNavBarTitle .title { font-size: 14.5px; padding: 0 14px; }
   .nd .VPLocalNav > .container { margin: 0 12px; }
-  .nd .ic.xl { width: 68px; height: 68px; border-radius: 20px; }
   .nd .vp-doc h1 + p { font-size: 1.15rem; }
   .nd .vp-doc h2 { font-size: 1.55rem; margin-top: 3rem; }
   .nd .vp-doc .lab { padding: 1.1rem 1rem; }
@@ -273,7 +263,8 @@ html.uk-pres .nd .vp-doc h1 { font-size: 2.8rem; }
 .nd .vp-doc .lab tr:nth-child(n) { background-color: transparent; }      /* без смуг: рядки розділяють лінії */
 
 /* ===== кнопка «Презентація» ===== */
-.nd-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; } .nd-ic { display: inline-flex; }
+.nd-head { display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
+.nd-head:not(:has(a)) { display: none; }
 .uk-pres-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 20px; border-radius: 99px; font-size: 15px; font-weight: 640; color: #fff !important; text-decoration: none !important;
   background: var(--tct); box-shadow: 0 8px 22px color-mix(in srgb, var(--tc) 30%, transparent); }
 .dark .uk-pres-btn { color: #0c0c0f !important; }

@@ -4,7 +4,6 @@ import { defineComponent, h } from 'vue'
 import './style.css'
 import './look.css'
 import './design.css'
-import { icon, lookKey } from '../look'
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
@@ -51,14 +50,14 @@ import SoftmaxLab from './components/SoftmaxLab.vue'
 import ForestLab from './components/ForestLab.vue'
 import BoostingLab from './components/BoostingLab.vue'
 
-// Кольорова пляма вгорі сторінки, великий значок лекції над заголовком і кнопка «Презентація».
+// Кольорова пляма вгорі сторінки і кнопка «Презентація».
 // Сама презентація — сторінка /slides/NN зі своїм макетом (layout: deck).
 const Layout = defineComponent({
   setup() {
-    const { page, frontmatter } = useData()
+    const { frontmatter } = useData()
     return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-      'doc-before': () => h('div', { class: 'nd-head' }, [h('span', { class: 'nd-ic', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }), h(PresButton)]),
+      'doc-before': () => h('div', { class: 'nd-head' }, [h(PresButton)]),
       'layout-bottom': () => [h(PresToggle), h(PresButton, { float: true })],
     })
   },
