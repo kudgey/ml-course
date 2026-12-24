@@ -10,6 +10,9 @@ import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
 import CodeFold from './components/CodeFold.vue'
 import PresToggle from './components/PresToggle.vue'
+import PresButton from './components/PresButton.vue'
+import Deck from './deck/Deck.vue'
+import Slide from './deck/Slide.vue'
 import CourseHome from './components/CourseHome.vue'
 import Materials from './components/Materials.vue'
 
@@ -48,14 +51,15 @@ import SoftmaxLab from './components/SoftmaxLab.vue'
 import ForestLab from './components/ForestLab.vue'
 import BoostingLab from './components/BoostingLab.vue'
 
-// Кольорова пляма вгорі сторінки й великий значок лекції над заголовком
+// Кольорова пляма вгорі сторінки, великий значок лекції над заголовком і кнопка «Презентація».
+// Сама презентація — сторінка /slides/NN зі своїм макетом (layout: deck).
 const Layout = defineComponent({
   setup() {
-    const { page } = useData()
-    return () => h(DefaultTheme.Layout, null, {
+    const { page, frontmatter } = useData()
+    return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-      'doc-before': () => h('div', { class: 'nd-head', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }),
-      'layout-bottom': () => h(PresToggle),
+      'doc-before': () => h('div', { class: 'nd-head' }, [h('span', { class: 'nd-ic', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }), h(PresButton)]),
+      'layout-bottom': () => [h(PresToggle), h(PresButton, { float: true })],
     })
   },
 })
@@ -64,6 +68,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.component('Slide', Slide)
     app.component('Figure', Figure)
     app.component('RunOutput', RunOutput)
     app.component('CodeFold', CodeFold)

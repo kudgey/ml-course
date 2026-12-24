@@ -271,3 +271,13 @@ html.uk-pres .nd .vp-doc h1 { font-size: 2.8rem; }
 @media print { .nd .uk-home h1 { background: none; color: var(--uk-ink); -webkit-text-fill-color: currentColor; } }
 .nd .vp-doc .lab :is(.at__tab, .sm__grid) tbody tr:last-child td { border-bottom: 1px solid var(--uk-line); }      /* сітка чисел замкнена знизу */
 .nd .vp-doc .lab tr:nth-child(n) { background-color: transparent; }      /* без смуг: рядки розділяють лінії */
+
+/* ===== кнопка «Презентація» ===== */
+.nd-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; } .nd-ic { display: inline-flex; }
+.uk-pres-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 20px; border-radius: 99px; font-size: 15px; font-weight: 640; color: #fff !important; text-decoration: none !important;
+  background: var(--tct); box-shadow: 0 8px 22px color-mix(in srgb, var(--tc) 30%, transparent); }
+.dark .uk-pres-btn { color: #0c0c0f !important; }
+.uk-pres-btn:hover { filter: brightness(1.08); } .uk-pres-btn:focus-visible { outline: 3px solid var(--tct); outline-offset: 3px; }
+.uk-pres-btn.float { position: fixed; right: 20px; bottom: 20px; z-index: 30; }
+@media (max-width: 640px) { .uk-pres-btn.float { right: 14px; bottom: 14px; padding: 0 16px; } }
+@media print { .uk-pres-btn { display: none !important; } }

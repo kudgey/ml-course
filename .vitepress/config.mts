@@ -1,10 +1,34 @@
 import { defineConfig } from 'vitepress'
+import { existsSync, readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { icon, lookKey } from './look'
+
+// Лекції, для яких є презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
+const slidesDir = fileURLToPath(new URL('../slides', import.meta.url))
+const slides = existsSync(slidesDir) ? readdirSync(slidesDir).filter(f => /^\d\d\.md$/.test(f)).map(f => f.slice(0, 2)).sort() : []
+
+// Екран презентації — завжди 1280 × 720 і лише масштабується. Мобільні правила віджетів дивляться на ширину
+// телефона й перебудовували б його, тож усередині презентації (html.dk-on) вони не діють.
+// :where() не додає ваги селектору, тому на звичайних сторінках нічого не змінюється.
+const deckKeepsLayout = {
+  postcssPlugin: 'deck-keeps-layout',
+  Once(css: any) {
+    const file = css.source?.input.file || ''
+    if (!file.includes('/theme/') || file.includes('node_modules') || file.includes('/deck/')) return
+    css.walkAtRules('media', (at: any) => {
+      if (!/max-width:\s*[1-7]?\d\dpx/.test(at.params)) return
+      at.walkRules((r: any) => {
+        r.selectors = r.selectors.map((s: string) => /^(html|:root|\.dark)\b/.test(s) ? s : `:where(html:not(.dk-on)) ${s}`)
+      })
+    })
+  },
+}
 
 // Пункт меню зі значком лекції (look.ts)
 const withIcon = (k: string, t: string) => `${icon(k)}<span class="tx">${t}</span>`
 
 export default defineConfig({
+  vite: { css: { postcss: { plugins: [deckKeepsLayout] } } },
   title: 'Машинне навчання',
   description: 'Магістерський курс «Машинне навчання»: від лінійної регресії до трансформерів і генеративних моделей. КПІ.',
   lang: 'uk-UA',
@@ -14,7 +38,7 @@ export default defineConfig({
   cleanUrls: true,
   // Клас сторінки: nd — вигляд сайту (theme/design.css), t-NN — кольори лекції (theme/look.css)
   transformPageData(page) {
-    page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+    if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
   },
   // README — інструкція для того, хто збирає, а не сторінка курсу
   srcExclude: ['README.md'],
@@ -32,6 +56,7 @@ export default defineConfig({
     ['meta', { property: 'og:title', content: 'Машинне навчання — курс КПІ' }],
   ],
   themeConfig: {
+    slides,
     outline: { level: [2, 2], label: 'На цій сторінці' },
     nav: [
       { text: 'Лекції', link: '/lectures/01' },
