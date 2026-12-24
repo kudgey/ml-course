@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** Головна: карта курсу за блоками. */
 import { withBase } from 'vitepress'
+import { icon } from '../../look'
 
 const BLOCKS = [
   {
@@ -69,18 +70,18 @@ const BLOCKS = [
     <p class="uk-hero__author">Kirill Riazanovskiy, PhD</p>
   </div>
 
-  <div class="uk-blocks">
-    <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
-      <div class="uk-block__tag">БЛОК {{ b.code }}</div>
-      <h3>{{ b.name }}</h3>
-      <p class="uk-block__lead">{{ b.lead }}</p>
-      <ol>
-        <li v-for="l in b.items" :key="l.id">
-          <a :href="withBase(`/lectures/${l.id}`)">{{ l.t }}</a>
-        </li>
-      </ol>
-    </section>
-  </div>
+  <section v-for="b in BLOCKS" :key="b.code" class="uk-block">
+    <div class="uk-block__tag">БЛОК {{ b.code }}</div>
+    <h3>{{ b.name }}</h3>
+    <p class="uk-block__lead">{{ b.lead }}</p>
+    <div class="uk-cards">
+      <a v-for="l in b.items" :key="l.id" class="uk-lec" :href="withBase(`/lectures/${l.id}`)">
+        <span class="uk-lec__ic" v-html="icon(l.id, 'lg')" />
+        <span class="uk-lec__n">{{ l.id }}</span>
+        <span class="uk-lec__t">{{ l.t }}</span>
+      </a>
+    </div>
+  </section>
 
   <div class="uk-facts">
     <div class="uk-fact"><b>14</b><span>лекцій</span></div>
@@ -115,67 +116,68 @@ const BLOCKS = [
 </template>
 
 <style scoped>
-.uk-hero__author {
-  margin-top: 1.4rem;
-  font-size: 0.95rem;
-  color: var(--vp-c-text-2);
-  border-left: 3px solid var(--uk-accent);
-  padding-left: 0.8rem;
+.uk-hero { padding: 0 0 .5rem; }
+.uk-hero__eyebrow { font-size: .94rem; font-weight: 640; letter-spacing: 0; text-transform: none; }
+.uk-hero h1 {
+  width: fit-content;
+  font-size: clamp(2.2rem, 5.4vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -.034em;
+  font-weight: 750;
+  margin: .6rem 0 1.1rem;
+  padding-bottom: .06em;
+  background: linear-gradient(100deg, var(--vp-c-text-1) 38%, var(--tc) 62%, var(--tc2));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
 }
-.uk-block__lead {
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--vp-c-text-3);
-  margin: 0 0 0.7rem;
-}
-.uk-block ol { list-style: decimal; }
-.uk-block ol li::marker {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
-}
+.dark .uk-hero h1 { background-image: linear-gradient(100deg, var(--vp-c-text-1) 38%, color-mix(in srgb, var(--tc) 75%, #fff) 62%, color-mix(in srgb, var(--tc2) 60%, #fff)); }
+.uk-hero__lead { font-size: 1.18rem; line-height: 1.5; max-width: 46rem; }
+.uk-hero__author { margin-top: 1.1rem; font-size: .95rem; font-weight: 600; color: var(--vp-c-text-1); }
 
-.uk-facts {
+/* style.css малював блок рамкою: тут блок — це розділ, а картка — лекція */
+.uk-block { margin-top: 3rem; padding: 0; border: 0; border-radius: 0; background: none; }
+.uk-block:hover { transform: none; }
+.uk-block__tag { font-family: inherit; font-size: .8rem; font-weight: 660; letter-spacing: .04em; }
+.uk-block h3 { margin: .2rem 0 .3rem; font-size: 1.42rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
+.uk-block__lead { margin: 0 0 1.1rem; font-size: .97rem; line-height: 1.55; color: var(--vp-c-text-2); max-width: 46rem; }
+
+.uk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; }
+.uk-lec {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 340px;
-  gap: 0.7rem;
-  margin: 2.5rem 0 0;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--uk-line);
+  grid-template: "ic n" auto "t t" 1fr / 1fr auto;
+  gap: 1.5rem .5rem;
+  min-height: 172px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--uk-card);
+  box-shadow: var(--nd-shadow);
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.uk-fact { text-align: center; }
-.uk-fact b {
-  display: block;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--uk-accent);
-  font-variant-numeric: tabular-nums;
-}
-.uk-fact span {
-  font-size: 0.8rem;
-  color: var(--vp-c-text-3);
-}
+.uk-lec:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .14); }
+.uk-lec:focus-visible { outline: 3px solid var(--tc); outline-offset: 3px; }
+.uk-lec__ic { grid-area: ic; line-height: 0; }
+.uk-lec__n { grid-area: n; font-size: .85rem; font-weight: 560; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+.uk-lec__t { grid-area: t; align-self: end; font-size: 1.02rem; line-height: 1.26; font-weight: 640; letter-spacing: -.012em; overflow-wrap: break-word; }
 
-.uk-sources {
-  margin-top: 2.5rem;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--uk-line);
-}
-.uk-sources h3 {
-  margin: 0 0 0.8rem;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-}
-.uk-sources p {
-  margin: 0 0 0.7rem;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
-  max-width: 78ch;
-}
-.uk-sources__note {
-  color: var(--vp-c-text-3);
+.uk-facts { display: flex; gap: 16px; margin: 3.2rem 0 0; }
+.uk-fact { display: flex; align-items: baseline; gap: .5rem; padding: 14px 22px; border-radius: 20px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.uk-fact b { font-size: 1.6rem; font-weight: 720; letter-spacing: -.02em; line-height: 1.1; color: var(--uk-accent); font-variant-numeric: tabular-nums; }
+.uk-fact span { font-size: .92rem; color: var(--vp-c-text-2); }
+
+.uk-sources { margin-top: 16px; padding: 24px 26px; border-radius: 24px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.uk-sources h3 { margin: 0 0 .7rem; font-size: 1.15rem; letter-spacing: -.012em; }
+.uk-sources p { margin: 0 0 .75rem; font-size: .93rem; line-height: 1.6; color: var(--vp-c-text-2); }
+.uk-sources p:last-child { margin-bottom: 0; }
+.uk-sources__note { color: var(--vp-c-text-3); }
+
+@media (max-width: 640px) {
+  .uk-block { margin-top: 2.4rem; }
+  .uk-cards { grid-template-columns: 1fr; gap: 10px; }
+  .uk-lec { grid-template: "ic t n" auto / auto 1fr auto; align-items: center; gap: 14px; min-height: 0; padding: 14px 16px; border-radius: 20px; }
+  .uk-lec__t { align-self: center; }
+  .uk-fact { flex: 1; justify-content: center; padding: 14px 12px; }
+  .uk-sources { padding: 20px 18px; }
 }
 </style>

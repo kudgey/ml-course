@@ -1,7 +1,10 @@
 import DefaultTheme from 'vitepress/theme'
-import type { Theme } from 'vitepress'
-import { h } from 'vue'
+import { useData, type Theme } from 'vitepress'
+import { defineComponent, h } from 'vue'
 import './style.css'
+import './look.css'
+import './design.css'
+import { icon, lookKey } from '../look'
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
@@ -45,13 +48,21 @@ import SoftmaxLab from './components/SoftmaxLab.vue'
 import ForestLab from './components/ForestLab.vue'
 import BoostingLab from './components/BoostingLab.vue'
 
-export default {
-  extends: DefaultTheme,
-  Layout() {
-    return h(DefaultTheme.Layout, null, {
+// Кольорова пляма вгорі сторінки й великий значок лекції над заголовком
+const Layout = defineComponent({
+  setup() {
+    const { page } = useData()
+    return () => h(DefaultTheme.Layout, null, {
+      'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
+      'doc-before': () => h('div', { class: 'nd-head', innerHTML: icon(lookKey(page.value.relativePath), 'xl') }),
       'layout-bottom': () => h(PresToggle),
     })
   },
+})
+
+export default {
+  extends: DefaultTheme,
+  Layout,
   enhanceApp({ app }) {
     app.component('Figure', Figure)
     app.component('RunOutput', RunOutput)
