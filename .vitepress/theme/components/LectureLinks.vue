@@ -21,7 +21,7 @@ const LINKS: Record<string, [string[], string[]]> = {
   '14': [['10', '13'], []],
 }
 const { page, theme } = useData()
-const names = computed(() => Object.fromEntries((theme.value.sidebar as any[]).flatMap(g => g.items)
+const names = computed(() => Object.fromEntries((Object.values(theme.value.sidebar).flat() as any[]).flatMap(g => g.items)
   .map((i: any) => [i.link.slice(-2), i.text.replace(/^0?(\d+) · /, '$1. ')])))
 const rows = computed(() => {
   const l = LINKS[/^lectures\/(\d\d)\.md$/.exec(page.value.relativePath)?.[1] ?? '']

@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
+import { labsMenu } from './labs'
 
 // Лекції, для яких є презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
 const slidesDir = fileURLToPath(new URL('../slides', import.meta.url))
@@ -74,9 +75,9 @@ export default defineConfig({
     outline: { level: [2, 2], label: 'На цій сторінці' },
     nav: [
       { text: 'Лекції', link: '/lectures/01', activeMatch: '^/lectures/' },
-      { text: 'Лабораторні', link: '/labs' }
+      { text: 'Лабораторні', link: '/labs', activeMatch: '^/labs' }
     ],
-    sidebar: [
+    sidebar: labsMenu([
       { text: 'Курс', items: [
         { text: 'Огляд і структура', link: '/' },
         { text: 'Лабораторні роботи', link: '/labs' }
@@ -125,7 +126,7 @@ export default defineConfig({
         { text: '14 · Генеративні та відповідальні моделі', link: "/lectures/14" }
       ]
     },
-    ],
+    ]),
     docFooter: { prev: 'Попередня лекція', next: 'Наступна лекція' },
     darkModeSwitchLabel: 'Тема',
     lightModeSwitchTitle: 'Світла тема',
