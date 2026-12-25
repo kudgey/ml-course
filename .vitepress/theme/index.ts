@@ -4,12 +4,13 @@ import { defineComponent, h, nextTick, onMounted, watch } from 'vue'
 import './style.css'
 import './look.css'
 import './design.css'
+import './common.css'      // спільний вигляд чотирьох курсів, останнім
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
 import CodeFold from './components/CodeFold.vue'
-import PresToggle from './components/PresToggle.vue'
 import PresButton from './components/PresButton.vue'
+import PanelToggle from './components/PanelToggle.vue'
 import LectureLinks from './components/LectureLinks.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
@@ -67,8 +68,9 @@ const Layout = defineComponent({
     onMounted(() => { reveal(); watch(() => route.path, reveal, { flush: 'post' }) })
     return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
-      'doc-before': () => h('div', { class: 'nd-head' }, [h(PresButton)]),
-      'layout-bottom': () => [h(PresToggle), h(PresButton, { float: true })],
+      'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
+      'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
+      'doc-before': () => h(PresButton),
     })
   },
 })

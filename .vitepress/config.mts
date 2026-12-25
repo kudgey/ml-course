@@ -61,6 +61,8 @@ export default defineConfig({
     image: { lazyLoading: true }
   },
   head: [
+    // Згорнуті бічні меню (PanelToggle.vue): клас ставимо до першого малювання сторінки.
+    ['script', {}, `try{for(const c of ['uk-noleft','uk-noright'])localStorage.getItem(c)&&document.documentElement.classList.add(c)}catch{}`],
     // base потрібен вручну: VitePress не переписує шляхи всередині head
     ['link', { rel: 'icon', type: 'image/svg+xml',
                href: (process.env.BASE ?? '/') + 'favicon.svg' }],

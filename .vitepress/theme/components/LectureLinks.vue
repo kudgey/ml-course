@@ -30,7 +30,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <nav v-if="rows.length" class="nd-rel" aria-label="Пов’язані лекції">
+  <nav v-if="rows.length" class="uk-rel" aria-label="Пов’язані лекції">
     <p v-for="[label, list] in rows" :key="label"><span>{{ label }}</span>
       <a v-for="n in list" :key="n" :href="withBase(`/lectures/${n}`)">{{ names[n] }}</a></p>
   </nav>
