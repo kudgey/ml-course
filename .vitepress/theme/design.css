@@ -15,8 +15,11 @@
   --vp-code-block-bg: #ffffff; --vp-sidebar-bg-color: transparent;
   --vp-nav-height: 72px; --vp-sidebar-width: 328px; --vp-nav-bg-color: transparent; --vp-local-nav-bg-color: transparent;
   --nd-shadow: 0 1px 1px rgba(0, 0, 0, .03), 0 8px 28px rgba(20, 20, 60, .07);
-  --nd-glass: rgba(255, 255, 255, .66); --nd-glass-line: rgba(255, 255, 255, .85);
-  --nd-glass-sh: 0 1px 2px rgba(0, 0, 0, .05), 0 10px 34px rgba(20, 20, 60, .12);
+  --nd-glass: linear-gradient(165deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34) 45%, rgba(255, 255, 255, .46)); --nd-glass-line: transparent;
+  --nd-rim: inset 0 1px 0 rgba(255, 255, 255, .95), inset 1px 0 0 rgba(255, 255, 255, .45), inset -1px 0 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .95);
+  --nd-glass-sh: var(--nd-rim), 0 1px 2px rgba(0, 0, 0, .05), 0 8px 26px rgba(20, 20, 60, .12);
+  --nd-thick: rgba(255, 255, 255, .86); --nd-drop: 0 2px 6px rgba(0, 0, 0, .05), 0 18px 50px rgba(20, 20, 60, .16);
+  --nd-on: rgba(255, 255, 255, .62); --nd-on-sh: inset 0 1px 0 #fff, 0 1px 5px rgba(20, 20, 60, .12);
 }
 .dark {
   --uk-card: #18181c; --uk-ink: #f5f5f7; --uk-line: rgba(255, 255, 255, .14); --uk-fill: #232328;
@@ -26,8 +29,11 @@
   --vp-c-divider: rgba(255, 255, 255, .1); --vp-c-gutter: rgba(255, 255, 255, .08); --vp-c-border: rgba(255, 255, 255, .18);
   --vp-code-block-bg: #18181c;
   --nd-shadow: 0 1px 1px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
-  --nd-glass: rgba(34, 34, 40, .66); --nd-glass-line: rgba(255, 255, 255, .12);
-  --nd-glass-sh: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 36px rgba(0, 0, 0, .5);
+  --nd-glass: linear-gradient(165deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .045) 45%, rgba(255, 255, 255, .075)); --nd-glass-line: transparent;
+  --nd-rim: inset 0 1px 0 rgba(255, 255, 255, .3), inset 1px 0 0 rgba(255, 255, 255, .09), inset -1px 0 0 rgba(255, 255, 255, .09), inset 0 -1px 0 rgba(255, 255, 255, .3);
+  --nd-glass-sh: var(--nd-rim), 0 2px 6px rgba(0, 0, 0, .25), 0 10px 30px rgba(0, 0, 0, .35);
+  --nd-thick: rgba(36, 36, 43, .9); --nd-drop: 0 2px 6px rgba(0, 0, 0, .25), 0 20px 54px rgba(0, 0, 0, .5);
+  --nd-on: rgba(255, 255, 255, .15); --nd-on-sh: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 6px rgba(0, 0, 0, .25);
 }
 
 /* Колір лекції → акцент інтерфейсу. На самій сторінці, бо --tct оголошено на класі t-NN. */
@@ -59,7 +65,8 @@
 /* ===== верхня смуга: сама прозора, «скло» — на кнопках ===== */
 .nd .VPNavBar, .nd .VPNavBar .content-body, .nd .VPNavBar .title { background-color: transparent !important; }
 .nd .VPNavBar .divider { display: none; }
-.nd .VPNavBar::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; opacity: .94; transition: opacity .25s; background: linear-gradient(var(--vp-c-bg) 62%, transparent); }
+.nd .VPNavBar::before { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; pointer-events: none; transition: opacity .25s; background: linear-gradient(color-mix(in srgb, var(--vp-c-bg) 78%, transparent) 40%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }      /* текст під смугою розмивається й тане */
 .nd .VPNavBar.top::before { opacity: 0; }
 .nd .VPNavBar.screen-open { background-color: var(--vp-c-bg) !important; border-bottom: 0; }
 .nd :is(.VPNavBarTitle .title, .VPNavBarSearchButton, .VPNavBarSearch .DocSearch-Button, .VPNavBarMenu, .VPNavBarAppearance, .VPNavBarHamburger) {
@@ -72,7 +79,7 @@
 .nd .VPNavBarAppearance { height: 44px; padding: 0 12px; align-items: center; }
 .nd .VPNavBarExtra { margin-right: 0; }
 .nd .VPNavBarExtra > .button { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 99px; background: var(--nd-glass); border: 1px solid var(--nd-glass-line); box-shadow: var(--nd-glass-sh); }
-.nd .VPMenu { border-radius: 18px; background: var(--uk-card); }
+.nd .VPMenu { border-radius: 18px; }
 .nd .VPNavBarSearch { flex-grow: 0; margin-left: auto; padding-left: 0; }
 .nd .VPNavBarHamburger { width: 44px; height: 44px; }
 
@@ -88,7 +95,7 @@
 .nd .VPSidebarItem .indicator { display: none; }
 .nd .VPSidebarItem.level-1 .link { padding: 6px 8px; border-radius: 14px; }
 .nd .VPSidebarItem.level-1 .link:hover { background: color-mix(in srgb, var(--vp-c-text-1) 6%, transparent); }
-.nd .VPSidebarItem.level-1.is-active .link { background: color-mix(in srgb, var(--tc) 15%, transparent); }
+.nd .VPSidebarItem.level-1.is-active .link { background: var(--nd-on); box-shadow: var(--nd-on-sh); }
 .nd .VPSidebarItem.level-1 .link .text { display: flex; align-items: center; gap: 10px; padding: 0; font-size: 15px; line-height: 1.27; font-weight: 540; color: var(--vp-c-text-1) !important; }
 .nd .VPSidebarItem.level-1.is-active .link .text { font-weight: 640; }
 .nd .VPSidebarItem .tx { min-width: 0; }
@@ -108,7 +115,7 @@
   .nd .VPDoc.has-aside .aside { max-width: 224px; padding-left: 4px; }
 }
 @media (max-width: 959px) {
-  .nd .VPSidebar { top: 10px; bottom: 10px; left: 10px; width: min(330px, 88vw); padding: 14px 10px 24px; background: color-mix(in srgb, var(--uk-card) 88%, transparent); }
+  .nd .VPSidebar { top: 10px; bottom: 10px; left: 10px; width: min(330px, 88vw); padding: 14px 10px 24px; background: color-mix(in srgb, var(--uk-card) 72%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
   .nd .VPSidebar:not(.open) { transform: translateX(-110%); }
 }
 
@@ -119,7 +126,7 @@
   -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px); }
 .nd .VPLocalNav .menu, .nd .VPLocalNavOutlineDropdown button { font-size: 14px; color: var(--vp-c-text-1); }
 .nd .VPLocalNav .menu { padding: 10px 18px; } .nd .VPLocalNavOutlineDropdown { padding: 10px 18px; margin-left: auto; }
-.nd .VPLocalNavOutlineDropdown .items { top: 52px; left: auto; right: 0; width: min(340px, 100%); border: 0; border-radius: 22px; background: var(--uk-card); }
+.nd .VPLocalNavOutlineDropdown .items { top: 52px; left: auto; right: 0; width: min(340px, 100%); border: 0; border-radius: 22px; }
 .nd .VPLocalNavOutlineDropdown .header, .nd .VPLocalNavOutlineDropdown .outline { background: none; }
 .nd .VPLocalNavOutlineDropdown .outline-link { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; padding: 6px 0; }
 
@@ -273,3 +280,41 @@ html.uk-pres .nd .vp-doc h1 { font-size: 2.8rem; }
 @media (max-width: 640px) { .uk-pres-btn.float { right: 14px; bottom: 14px; padding: 0 16px; } }
 @media (min-width: 1280px) { .uk-pres-btn.float { display: none; } }      /* тут праворуч зміст сторінки: лишається верхня кнопка й клавіша P */
 @media print { .uk-pres-btn { display: none !important; } }
+
+/* ===== «скло» (25.12.2026): лише меню, верхня смуга й те, що спливає; картки з текстом і схеми суцільні ===== */
+/* кольоровий шар під меню: закріплений, тож склу завжди є що пропускати */
+@media (min-width: 960px) {
+  .nd:has(> .VPSidebar)::before { content: ""; position: fixed; z-index: -1; pointer-events: none; top: 0; bottom: 0; left: calc(max(0px, (100vw - var(--vp-layout-max-width)) / 2) - 140px); width: 600px; --ga: var(--tc); --gb: var(--tc2); opacity: .62;
+    background:
+      radial-gradient(260px 230px at 200px 16%, color-mix(in srgb, var(--ga) 58%, transparent), transparent 72%),
+      radial-gradient(250px 260px at 440px 46%, color-mix(in srgb, var(--gb) 50%, transparent), transparent 72%),
+      radial-gradient(280px 250px at 210px 84%, color-mix(in srgb, color-mix(in srgb, var(--ga) 70%, var(--gb)) 60%, transparent), transparent 72%);
+    -webkit-mask: linear-gradient(90deg, #000 66%, transparent); mask: linear-gradient(90deg, #000 66%, transparent); }
+  .dark .nd:has(> .VPSidebar)::before { opacity: .55; }
+  /* у темній темі яскраві теплі кольори приглушено: інакше сірі підписи меню губляться */
+  @supports (color: oklch(from red l c h)) { .dark .nd:has(> .VPSidebar)::before { --ga: oklch(from var(--tc) min(l, .5) c h); --gb: oklch(from var(--tc2) min(l, .5) c h); } }
+}
+.nd .VPSidebar { box-shadow: var(--nd-rim), var(--nd-drop); }
+.dark .nd .VPSidebarItem.level-0 > .item > .text { color: #c8c8d0; }
+/* щільне скло там, де всередині багато тексту: пошук, випадні меню */
+.nd :is(.VPMenu, .VPLocalNavOutlineDropdown .items), html .VPLocalSearchBox .shell { background: var(--nd-thick); border: 0; box-shadow: var(--nd-rim), var(--nd-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
+@media (min-width: 768px) { html .VPLocalSearchBox .shell { border-radius: 26px; } }
+html .VPLocalSearchBox .search-bar { border-radius: 99px; } html .VPLocalSearchBox .result { border-radius: 14px; }
+html .VPBackdrop { background: rgba(0, 0, 0, .28); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, .dark { --nd-glass: var(--uk-card); --nd-glass-line: var(--vp-c-border); --nd-thick: var(--uk-card); --nd-on: var(--uk-fill); }
+  .nd::before { display: none !important; }
+  .nd .VPSidebar { background: var(--uk-card); }
+  .nd .VPNavBar::before { background: var(--vp-c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media print { .nd::before { display: none !important; } }
+
+.nd .VPNavBarMenuLink { align-self: center; line-height: 32px; padding: 0 12px; border-radius: 99px; }
+.nd .VPNavBarMenuLink.active { color: var(--vp-c-text-1); background: var(--nd-on); box-shadow: var(--nd-on-sh); }
+
+/* рядок зв'язків між лекціями */
+.nd-rel { margin: 1.1rem 0 0; display: grid; gap: 4px; font-size: .94rem; line-height: 1.45; }
+.nd .vp-doc .nd-rel p { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; line-height: 1.45; } .nd-rel span { color: var(--vp-c-text-2); }
+.nd .vp-doc .nd-rel a { text-decoration: none; color: var(--tct); font-weight: 560; } .nd-rel a::after { content: " ›"; } .nd-rel a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 641px) { .nd .vp-doc .nd-rel p { display: grid; grid-template-columns: 11.2em 1fr; } .nd .vp-doc .nd-rel a { grid-column: 2; } }
+@media print { .nd-rel { display: none; } }

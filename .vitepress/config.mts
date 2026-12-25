@@ -36,10 +36,25 @@ export default defineConfig({
   // Клас сторінки: nd — вигляд сайту (theme/design.css), t-NN — кольори лекції (theme/look.css)
   transformPageData(page) {
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+    // «Попередня лекція» — лише там, де перед сторінкою справді лекція
+    if (['lectures/01.md', 'labs.md'].includes(page.relativePath)) page.frontmatter.prev = false
+    if (page.relativePath === 'labs.md') page.frontmatter.next = false
   },
   // README — інструкція для того, хто збирає, а не сторінка курсу
   srcExclude: ['README.md'],
   markdown: {
+    // Рядок «Спочатку прочитайте / Продовження теми» — одразу після вступного абзацу лекції
+    config(md) {
+      md.core.ruler.push('lecture-links', state => {
+        if (!/^lectures\/\d\d\.md$/.test(state.env.relativePath ?? '')) return
+        const h = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')
+        const at = h < 0 ? -1 : state.tokens.findIndex((t, i) => i > h && t.type === 'paragraph_close')
+        if (at < 0) return
+        const tag = new state.Token('html_block', '', 0)
+        tag.content = '<LectureLinks />\n'
+        state.tokens.splice(at + 1, 0, tag)
+      })
+    },
     math: true,
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
@@ -56,7 +71,7 @@ export default defineConfig({
     slides,
     outline: { level: [2, 2], label: 'На цій сторінці' },
     nav: [
-      { text: 'Лекції', link: '/lectures/01' },
+      { text: 'Лекції', link: '/lectures/01', activeMatch: '^/lectures/' },
       { text: 'Лабораторні', link: '/labs' }
     ],
     sidebar: [

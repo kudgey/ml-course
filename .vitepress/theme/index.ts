@@ -1,6 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
-import { useData, type Theme } from 'vitepress'
-import { defineComponent, h } from 'vue'
+import { useData, useRoute, type Theme } from 'vitepress'
+import { defineComponent, h, nextTick, onMounted, watch } from 'vue'
 import './style.css'
 import './look.css'
 import './design.css'
@@ -10,6 +10,7 @@ import RunOutput from './components/RunOutput.vue'
 import CodeFold from './components/CodeFold.vue'
 import PresToggle from './components/PresToggle.vue'
 import PresButton from './components/PresButton.vue'
+import LectureLinks from './components/LectureLinks.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
 import CourseHome from './components/CourseHome.vue'
@@ -55,6 +56,15 @@ import BoostingLab from './components/BoostingLab.vue'
 const Layout = defineComponent({
   setup() {
     const { frontmatter } = useData()
+    const route = useRoute()
+    // Відкрита лекція має бути видною в меню: прокручуємо саме меню, сторінку не чіпаємо
+    const reveal = () => nextTick(() => {
+      const bar = document.querySelector<HTMLElement>('.VPSidebar'), item = bar?.querySelector<HTMLElement>('.level-1.is-active')
+      if (!bar || !item) return
+      const b = bar.getBoundingClientRect(), i = item.getBoundingClientRect()
+      if (i.top < b.top + 24 || i.bottom > b.bottom - 24) bar.scrollTop += i.top - b.top - (b.height - i.height) / 2
+    })
+    onMounted(() => { reveal(); watch(() => route.path, reveal, { flush: 'post' }) })
     return () => frontmatter.value.layout === 'deck' ? h(Deck) : h(DefaultTheme.Layout, null, {
       'layout-top': () => h('div', { class: 'aura', 'aria-hidden': 'true' }),
       'doc-before': () => h('div', { class: 'nd-head' }, [h(PresButton)]),
@@ -69,6 +79,7 @@ export default {
   enhanceApp({ app }) {
     app.component('Slide', Slide)
     app.component('Figure', Figure)
+    app.component('LectureLinks', LectureLinks)
     app.component('RunOutput', RunOutput)
     app.component('CodeFold', CodeFold)
     app.component('CourseHome', CourseHome)
