@@ -234,6 +234,7 @@
   .nd .vp-doc .cf__head { padding: 13px 16px; } .nd .vp-doc :is(.ro__head, .ro__note) { padding-left: 16px; padding-right: 16px; }
 }
 @media print {
+  .nd :is(.aura, .VPNav, .VPLocalNav, .VPSidebar, .VPDocFooter, .VPDocAside) { display: none !important; }
   .nd .VPContent.has-sidebar { padding: 0; }
   .nd .vp-doc :is(.lab, .uk-figure__frame, .mt, .custom-block, .cf, .ro, table, mjx-container[display='true']) { box-shadow: none !important; }
 }
