@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { ogHead, ogText } from './og'
 
 // Лекції, для яких є презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
 const slidesDir = fileURLToPath(new URL('../slides', import.meta.url))
@@ -35,7 +36,9 @@ export default defineConfig({
   base: process.env.BASE ?? '/',
   cleanUrls: true,
   // Клас сторінки: nd — вигляд сайту (theme/design.css), t-NN — кольори лекції (theme/look.css)
+  transformHead: ({ pageData }) => ogHead(pageData),
   transformPageData(page) {
+    page.description = ogText(page)
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
     // «Попередня лекція» — лише там, де перед сторінкою справді лекція
     if (['lectures/01.md', 'labs.md'].includes(page.relativePath)) page.frontmatter.prev = false
@@ -69,7 +72,6 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: (process.env.BASE ?? '/') + 'favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: (process.env.BASE ?? '/') + 'apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
-    ['meta', { property: 'og:title', content: 'Машинне навчання — курс КПІ' }],
   ],
   themeConfig: {
     slides,
