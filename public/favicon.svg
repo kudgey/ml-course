@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#1B1B27"/>
-  <!-- хмара точок і пряма, проведена крізь неї: найкоротший опис курсу -->
-  <path d="M5 25 L27 9" stroke="#3D4EC4" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="9"  cy="24" r="2.1" fill="#fff"/>
-  <circle cx="14" cy="19" r="2.1" fill="#fff"/>
-  <circle cx="18" cy="17" r="2.1" fill="#B4531F"/>
-  <circle cx="23" cy="11" r="2.1" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#7a4fe8"/><stop offset="1" stop-color="#b03fc4"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#eedffb"/></linearGradient></defs>
+  <!-- градієнтний спуск: точка скочується до мінімуму функції втрат; з цього файлу зроблено favicon.ico і apple-touch-icon.png -->
+  <rect width="64" height="64" rx="15" fill="url(#b)"/><path d="M18.5 34.5C25 54.5 46 57 51.5 15.5" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><circle cx="15.5" cy="19.5" r="7.5" fill="url(#g)"/>
 </svg>
