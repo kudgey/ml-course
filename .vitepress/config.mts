@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { selfcheck } from './selfcheck'
 import { ogHead, ogText } from './og'
 
 // Лекції, для яких є презентація (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
@@ -49,6 +50,7 @@ export default defineConfig({
   markdown: {
     // Рядок «Спочатку прочитайте / Продовження теми» — одразу після вступного абзацу лекції
     config(md) {
+      selfcheck(md)
       md.core.ruler.push('lecture-links', state => {
         if (!/^lectures\/\d\d\.md$/.test(state.env.relativePath ?? '')) return
         const h = state.tokens.findIndex(t => t.type === 'heading_close' && t.tag === 'h1')

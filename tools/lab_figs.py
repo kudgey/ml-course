@@ -90,7 +90,7 @@ def l2_curves(m):
     ax[0].text(.55, .4, f'площа {roc_auc_score(y, s):.2f}'.replace('.', ','), fontsize=11, weight='bold'); ax[1].text(.45, .6, f'площа {average_precision_score(y, s):.2f}'.replace('.', ','), fontsize=11, weight='bold')
     ax[1].text(.98, .28, 'випадкова модель: 0,0017', ha='right', fontsize=8.6, color=SOFT)
     ax[0].set(title='ROC: здається, що все добре', xlabel='частка хибних тривог (FPR)', ylabel='повнота (TPR)')
-    ax[1].set(title='Влучність–повнота: проблема видна', xlabel='повнота', ylabel='влучність')
+    ax[1].set(title='Точність–повнота: проблема видна', xlabel='повнота', ylabel='точність')
     for a in ax:
         a.set(xlim=(0, 1), ylim=(0, 1.02)); a.grid(); comma(a)
     return fig
@@ -109,10 +109,10 @@ def l2_matrix(m):
         box(ax, x + dx, y0 + dy, 1.38, .82, a, b, c, fs=10.5 if not m else 9.8)
     pr, rc = f'{tp / (tp + fp):.2f}'.replace('.', ','), f'{tp / (tp + fn):.2f}'.replace('.', ',')
     if m:
-        for yy, t, e in ((.95, f'Влучність {pr}', f'{tp} з {num(tp + fp)} тривог справжні'), (.3, f'Повнота {rc}', f'{tp} з {tp + fn} шахрайств знайдено')):
+        for yy, t, e in ((.95, f'Точність {pr}', f'{tp} з {num(tp + fp)} тривог справжні'), (.3, f'Повнота {rc}', f'{tp} з {tp + fn} шахрайств знайдено')):
             note(ax, .1, yy + .2, t, INK, 10.5, ha='left', weight='bold'); note(ax, .1, yy - .03, e, ha='left')
     else:
-        for yy, t, e in ((1.35, f'Влучність {pr}', f'стовпець: {tp} з {num(tp + fp)} тривог справжні'), (.5, f'Повнота {rc}', f'рядок: {tp} з {tp + fn} шахрайств знайдено')):
+        for yy, t, e in ((1.35, f'Точність {pr}', f'стовпець: {tp} з {num(tp + fp)} тривог справжні'), (.5, f'Повнота {rc}', f'рядок: {tp} з {tp + fn} шахрайств знайдено')):
             note(ax, 4.1, yy + .13, t, INK, 11, ha='left', weight='bold'); note(ax, 4.1, yy - .13, e, ha='left')
     return fig
 
